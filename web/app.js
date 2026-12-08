@@ -284,11 +284,38 @@
     if (busy) return;
     resetResults();
     syncControlPresentation();
+    updateQueueSummary();
     scheduleSettingsSave();
   }
 
   function totalInputSize() {
     return items.reduce(function (sum, item) { return sum + item.size; }, 0);
+  }
+
+  function estimateOutputSize() {
+    if (!items.length) return 0;
+    var options = readOptions();
+    var q = clamp(Number(options.quality) || 0.82, 0.1, 1);
+    var baseFactor = options.format === "webp"
+      ? 0.36 + 0.52 * q
+      : options.format === "jpeg"
+        ? 0.44 + 0.54 * q
+        : options.format === "png"
+          ? 1.0
+          : 0.55 + 0.45 * q;
+    var maxEdge = Number(options.maxEdge) || 0;
+    var total = items.reduce(function (sum, item) {
+      var scaleFactor = 1;
+      if (maxEdge > 0 && item.width > 0 && item.height > 0) {
+        var longest = Math.max(item.width, item.height);
+        if (longest > maxEdge) {
+          var ratio = maxEdge / longest;
+          scaleFactor = clamp(ratio * ratio, 0.15, 1);
+        }
+      }
+      return sum + item.size * baseFactor * scaleFactor;
+    }, 0);
+    return Math.max(1, Math.round(total));
   }
 
   function workflowPhase() {
@@ -328,10 +355,13 @@
 
   function updateQueueSummary() {
     var count = items.length;
+    var rawBytes = totalInputSize();
     els.fileCount.textContent = count ? t("queueCount", { n: count }) : t("queueEmptyCount");
-    els.totalSize.textContent = t("queueTotal", { size: engine.formatBytes(totalInputSize()) });
+    els.totalSize.textContent = count
+      ? t("queueTotal", { size: engine.formatBytes(rawBytes) }) + " · ≈ " + engine.formatBytes(estimateOutputSize())
+      : t("queueTotal", { size: engine.formatBytes(rawBytes) });
     els.actionHint.textContent = count
-      ? t("actionReady", { n: count, size: engine.formatBytes(totalInputSize()) })
+      ? t("actionReady", { n: count, size: engine.formatBytes(rawBytes) })
       : t("actionEmpty");
     els.btnCount.textContent = String(count);
     els.btnCount.hidden = count === 0;

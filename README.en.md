@@ -23,7 +23,7 @@ Files are processed entirely in your browser: **no upload, no install, no signup
 <br/>
 
 <img alt="Use online" src="https://img.shields.io/badge/use%20online-ngiken.github.io-fb7299?style=for-the-badge">
-<img alt="Version" src="https://img.shields.io/badge/version-0.3.6-0071e3?style=for-the-badge">
+<img alt="Version" src="https://img.shields.io/badge/version-0.3.8-0071e3?style=for-the-badge">
 <img alt="Privacy" src="https://img.shields.io/badge/privacy-local%20only-00aeec?style=for-the-badge">
 <img alt="Tests" src="https://img.shields.io/badge/e2e-60%2F60-27c499?style=for-the-badge">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-9aa4b2?style=for-the-badge">
@@ -183,6 +183,11 @@ npm run capture:readme
 ---
 
 ## Changelog
+
+### v0.3.8
+
+- **Live Output Size Estimate**: Queue summary now displays a real-time estimated output size (`≈ Y.Y KB/MB`) that updates immediately whenever files, format, quality, or max-edge settings change.
+- **Version Alignment**: Unified version metadata and asset cache parameters across `web/index.html`, `web/config.js`, and documentation to `v0.3.8`.
 
 ### v0.3.6
 - **Queue Sort A-Z (Natural Alphanumeric)**: Added a one-click "A-Z" button to the queue header to instantly arrange files in natural alphabetic order, resolving out-of-order image picker batches.

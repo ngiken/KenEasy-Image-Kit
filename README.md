@@ -23,7 +23,7 @@
 <br/>
 
 <img alt="Use online" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-ngiken.github.io-fb7299?style=for-the-badge">
-<img alt="Version" src="https://img.shields.io/badge/version-0.3.7-0071e3?style=for-the-badge">
+<img alt="Version" src="https://img.shields.io/badge/version-0.3.8-0071e3?style=for-the-badge">
 <img alt="Privacy" src="https://img.shields.io/badge/privacy-local%20only-00aeec?style=for-the-badge">
 <img alt="Tests" src="https://img.shields.io/badge/e2e-60%2F60-27c499?style=for-the-badge">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-9aa4b2?style=for-the-badge">
@@ -183,6 +183,11 @@ npm run capture:readme
 ---
 
 ## 更新说明
+
+### v0.3.8
+
+- 队列摘要实时展示预估输出体积（`≈ Y.Y KB/MB`），并在切换输出格式、压缩质量或最大边长时即时联动刷新
+- 统一 `config.js`、页面与 README 版本号至 `0.3.8`
 
 ### v0.3.7
 
